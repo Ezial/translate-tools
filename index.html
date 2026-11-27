@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f6fb">
+  <title>口袋字幕</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand">口袋<span>字幕</span></div><span class="format-pill">EN → 中文 · SRT</span></header>
+    <section class="hero">
+      <p class="eyebrow">在手机上完成</p>
+      <h1>听懂英文，<br><em>带走字幕。</em></h1>
+      <p class="intro">选一段短视频，生成可导入播放器的中文字幕文件。</p>
+      <div class="sample" aria-hidden="true"><span class="timecode">00:00:08,420</span><div class="sample-lines"><strong>旅程从这里开始。</strong><small>The journey begins here.</small></div><span class="sample-tag">SRT</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="upload-heading">
+      <div class="section-kicker">01 / 选择素材</div>
+      <h2 id="upload-heading">添加视频</h2>
+      <form id="form">
+        <label class="file-drop" for="video"><span class="plus">＋</span><strong id="file-name">从相册或文件选择视频</strong><small id="file-note">建议 3 分钟以内，文件不超过 200 MB</small></label>
+        <input id="video" type="file" accept="video/*,audio/*,.mp4,.mov,.m4a,.mp3,.wav" required>
+        <div class="option"><span>保留英文原文</span><label class="switch"><input id="bilingual" type="checkbox"><span class="slider"></span></label></div>
+        <button id="start" class="primary" type="submit">生成中文字幕 <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+
+    <section class="card progress-card" id="progress-card" aria-live="polite" hidden>
+      <div class="section-kicker">02 / 生成字幕</div>
+      <h2 id="status-title">正在准备</h2>
+      <p id="status-message">请保持页面打开。</p>
+      <div class="progress-track"><span id="progress-fill"></span></div>
+      <div id="result-actions" hidden>
+        <button class="primary" id="save" type="button">保存或分享 SRT <span aria-hidden="true">↓</span></button>
+        <button class="secondary" id="another" type="button">处理另一个视频</button>
+      </div>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <footer>首次使用需联网下载模型。识别与翻译在此手机上运行；页面保持在前台时处理更稳定。</footer>
+  </main>
+</body>
+</html>
